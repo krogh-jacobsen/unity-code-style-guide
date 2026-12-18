@@ -10,6 +10,8 @@
     "AuditResearch.md",
     "AgentsInstructions",
     "AuditInstructions",
+    "CoreSystems",
+    "CoreSystems.meta",
     ".github/workflows/repository-checks.yml",
     ".gitignore"
   ],

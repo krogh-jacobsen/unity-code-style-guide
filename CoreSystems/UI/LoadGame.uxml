@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+ <ui:VisualElement name="saveBrowser" class="save-browser">
+  <ui:Label name="saveCatalogError" class="band band--stop hidden"/>
+  <ui:Button name="saveCatalogRetry" text="Retry listing saves" class="hidden"/>
+  <ui:VisualElement class="toolbar">
+   <ui:TextField name="saveSearch" class="save-browser__search"/>
+   <ui:VisualElement class="spacer"/>
+   <ui:Label text="SORT" class="key"/>
+   <ui:Button name="sortPlayed" text="Last played" class="tab"/>
+   <ui:Button name="sortName" text="Name" class="tab"/>
+  </ui:VisualElement>
+  <ui:VisualElement class="save-browser__body">
+   <ui:VisualElement class="save-browser__list">
+    <ui:Label name="saveSlotEmpty" text="No saved games yet." class="empty hidden"/>
+    <ui:ListView name="saveSlotList" class="save-browser__grid"/>
+   </ui:VisualElement>
+   <ui:ScrollView name="saveDetail" class="save-detail">
+    <ui:Label name="saveDetailNone" text="Select a save to see its details." class="empty hidden"/>
+    <ui:VisualElement name="saveDetailSnapshot" class="save-detail__snapshot"/>
+    <ui:Label name="saveDetailName" class="save-detail__name"/>
+    <ui:Label name="saveDetailSubtitle" class="muted"/>
+    <ui:Label name="saveDetailBand" class="band hidden"/>
+    <ui:Label name="saveLeavingBand" class="band hidden"/>
+    <ui:VisualElement name="saveDetailFacts" class="fact-table"/>
+    <ui:VisualElement name="saveRenameRow" class="prompt hidden">
+     <ui:TextField name="saveRenameField" label="New name"/>
+     <ui:VisualElement class="row"><ui:Button name="saveRenameApply" text="Apply" class="primary"/><ui:Button name="saveRenameCancel" text="Cancel"/></ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="saveDeleteConfirm" class="prompt prompt--danger hidden">
+     <ui:Label name="saveDeleteText" class="wrap"/>
+     <ui:VisualElement class="row"><ui:Button name="saveDeleteConfirmButton" text="Delete" class="danger"/><ui:Button name="saveDeleteKeep" text="Keep"/></ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="saveDetailActions" class="save-detail__actions">
+     <ui:Button name="loadSlotButton" text="Load game" class="primary"/>
+     <ui:Label name="loadUnavailableHelp" class="muted wrap hidden"/>
+     <ui:VisualElement class="row"><ui:Button name="renameSlotButton" text="Rename"/><ui:Button name="duplicateSlotButton" text="Duplicate"/></ui:VisualElement>
+     <ui:Button name="deleteSlotButton" text="Delete save" class="danger"/>
+    </ui:VisualElement>
+   </ui:ScrollView>
+  </ui:VisualElement>
+ </ui:VisualElement>
+</ui:UXML>
