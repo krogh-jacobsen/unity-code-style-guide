@@ -38,6 +38,8 @@ namespace UnityStarter.CoreSystems
         private CoreServices m_services;
         private Func<SaveSlotSummary> m_describeSave;
         private VisualElement m_root;
+        private VisualElement m_gatedRoot;
+        private VisualElement m_gatedModal;
         private ToolkitView m_panelView;
         private Func<bool> m_panelEscape;
         private float m_timeScaleBeforePause = 1f;
@@ -76,6 +78,7 @@ namespace UnityStarter.CoreSystems
             }
 
             ReleasePanel();
+            LeaveInputGate();
             m_root = null;
             m_treeVersion = -1;
         }
@@ -194,6 +197,7 @@ namespace UnityStarter.CoreSystems
             }
 
             m_treeVersion = version;
+            LeaveInputGate();
             m_root = root;
             BindRoot();
         }
@@ -206,6 +210,7 @@ namespace UnityStarter.CoreSystems
                 return;
             }
 
+            JoinInputGate();
             BindButton("resumeButton", Resume);
             BindButton("saveButton", () => ShowPanel(PauseMenuPanel.SaveGame));
             BindButton("loadButton", () => ShowPanel(PauseMenuPanel.LoadGame));
@@ -214,6 +219,40 @@ namespace UnityStarter.CoreSystems
             BindButton("quitButton", m_services.Scenes.Quit);
             BindButton("backButton", () => ShowPanel(PauseMenuPanel.Main));
             ShowPanel(CurrentPanel);
+        }
+
+        // The open pause overlay is a modal, so world hover, clicks and camera input stop while it is shown.
+        private void JoinInputGate()
+        {
+            LeaveInputGate();
+            m_gatedRoot = m_root;
+            m_gatedModal = m_root.Q("pauseRoot");
+            m_services.Input.RegisterPanel(m_gatedRoot);
+            if (m_gatedModal != null)
+            {
+                m_services.Input.RegisterModal(m_gatedModal);
+            }
+        }
+
+        private void LeaveInputGate()
+        {
+            if (m_services == null)
+            {
+                return;
+            }
+
+            if (m_gatedRoot != null)
+            {
+                m_services.Input.UnregisterPanel(m_gatedRoot);
+            }
+
+            if (m_gatedModal != null)
+            {
+                m_services.Input.UnregisterModal(m_gatedModal);
+            }
+
+            m_gatedRoot = null;
+            m_gatedModal = null;
         }
 
         private void BindButton(string buttonName, Action action)

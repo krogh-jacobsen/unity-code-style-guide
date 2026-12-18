@@ -55,7 +55,7 @@ namespace UnityStarter.CoreSystems
             m_settings.InitializeSession();
             string folder = Path.Combine(Application.persistentDataPath, m_saveFolder);
             m_catalog = new FileSaveGameCatalog(folder, m_saveFormatVersion, CapturePayload, LoadSlot);
-            Services = new CoreServices(m_audio, m_settings, m_catalog, m_sceneFlow);
+            Services = new CoreServices(m_audio, m_settings, m_catalog, m_sceneFlow, new InputGate());
         }
 
         private void OnEnable()

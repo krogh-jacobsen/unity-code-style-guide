@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-18 — Core systems: input gate and tooltips
+
+- `InputGate`, in `CoreServices.Input`, answers whether input belongs to the UI or the world: UI under the mouse, pointer capture, text focus, an open modal or a camera gesture. Panels and modals register as elements, so several panels can be gated at once. The pause menu registers its overlay as a modal.
+- Tooltips for UI and world objects: `TooltipLayer` runs a session on a panel, UI help comes from the UXML `tooltip` attribute or a `TooltipBinding`, and world help comes from `WorldTooltipSource` or a custom `IWorldTooltipAdapter`. The dwell delay and on/off switch come from the existing tooltip settings. The sample menus have button tooltips, and the cube has a world tooltip.
+- `CommittedNotification` raises settings-changed and scene-load events, so a failing listener is logged without skipping the others.
+- 18 new tests, including a graphical-only test that pausing blocks world input and the tooltip card is live.
+
 ## 2026-12-18 — Core systems kit
 
 - New top-level [`CoreSystems/`](CoreSystems/README.md) folder: a drop-in source kit with a bootstrap scene and composition root, main and pause menus, a settings manager (graphics, audio, camera, tooltips), a save/load system and an audio system, plus three sample scenes and a neutral UI Toolkit theme.

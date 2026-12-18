@@ -98,3 +98,16 @@
 .save-row__ask { color: var(--danger); margin-right: 8px; }
 .save-row__overwrite--armed { background-color: var(--danger); color: rgb(255, 255, 255); }
 .snapshot--placeholder { background-color: rgb(12, 14, 18); }
+
+/* Tooltips (TooltipView). The card is non-pickable and positioned in code; size and colours are yours. */
+.runtime-tooltip { position: absolute; max-width: 380px; padding: 8px 10px; background-color: rgba(20, 22, 28, 0.96); border-width: 1px; border-color: var(--rule); border-radius: 4px; }
+.runtime-tooltip Label { margin: 0; padding: 0; }
+.runtime-tooltip__title { -unity-font-style: bold; font-size: 15px; margin-bottom: 2px; }
+.runtime-tooltip__summary { font-size: 13px; }
+.runtime-tooltip__summary--positive { color: rgb(120, 200, 140); }
+.runtime-tooltip__summary--caution { color: rgb(230, 190, 90); }
+.runtime-tooltip__summary--danger { color: var(--danger); }
+.runtime-tooltip__facts { font-size: 13px; margin-top: 4px; }
+.runtime-tooltip__restriction { font-size: 13px; color: var(--danger); margin-top: 4px; }
+.runtime-tooltip__explanation { font-size: 13px; margin-top: 6px; }
+.runtime-tooltip .muted { font-size: 12px; margin-top: 4px; }

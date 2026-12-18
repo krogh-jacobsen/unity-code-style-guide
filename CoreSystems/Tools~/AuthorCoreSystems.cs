@@ -125,6 +125,7 @@ namespace UnityStarter.CoreSystems.Authoring
             Assign(controller, "m_panelRenderer", renderer);
             Assign(controller, "m_settingsTemplate", LoadUxml("Settings.uxml"));
             Assign(controller, "m_loadGameTemplate", LoadUxml("LoadGame.uxml"));
+            AddTooltipLayer(menu, null);
             return Save(scene, "MainMenu");
         }
 
@@ -144,6 +145,7 @@ namespace UnityStarter.CoreSystems.Authoring
             cube.transform.position = new Vector3(0f, 0.5f, 0f);
             SaveableTransform saveable = cube.AddComponent<SaveableTransform>();
             saveable.SetSaveKey("cube");
+            AddWorldTooltip(cube);
 
             var pause = new GameObject("PauseMenu");
             PanelRenderer renderer = AddPanel(pause, panelSettings, "PauseMenu.uxml");
@@ -152,6 +154,7 @@ namespace UnityStarter.CoreSystems.Authoring
             Assign(pauseMenu, "m_saveGameTemplate", LoadUxml("SaveGame.uxml"));
             Assign(pauseMenu, "m_loadGameTemplate", LoadUxml("LoadGame.uxml"));
             Assign(pauseMenu, "m_settingsTemplate", LoadUxml("Settings.uxml"));
+            AddTooltipLayer(pause, camera);
 
             var entry = new GameObject("GameplayEntryPoint");
             GameplayEntryPoint entryPoint = entry.AddComponent<GameplayEntryPoint>();
@@ -160,6 +163,10 @@ namespace UnityStarter.CoreSystems.Authoring
             return Save(scene, "Gameplay");
         }
 
+        /// <summary>
+        /// Adds the tooltip layer and the cube's world tooltip to existing sample scenes, keeping their GUIDs. Safe to
+        /// run again: it adds only what is missing.
+        /// </summary>
         /// <summary>Assigns the kit's PanelSettings to every PanelRenderer in the menu scenes that lacks one, keeping
         /// GUIDs. Scenes authored before this fix saved their renderers without PanelSettings, so no UI appeared.</summary>
         [MenuItem("Core Systems/Authoring/Repair Sample Scene PanelSettings")]
@@ -194,6 +201,58 @@ namespace UnityStarter.CoreSystems.Authoring
             }
 
             return panelSettings;
+        }
+
+        [MenuItem("Core Systems/Authoring/Add Tooltips To Sample Scenes")]
+        public static void AddTooltips()
+        {
+            Scene menu = EditorSceneManager.OpenScene(k_scenes + "/MainMenu.unity", OpenSceneMode.Single);
+            AddTooltipLayer(GameObject.Find("MainMenu"), null);
+            EditorSceneManager.SaveScene(menu);
+
+            Scene gameplay = EditorSceneManager.OpenScene(k_scenes + "/Gameplay.unity", OpenSceneMode.Single);
+            AddTooltipLayer(GameObject.Find("PauseMenu"), Camera.main);
+            AddWorldTooltip(GameObject.Find("SaveableCube"));
+            EditorSceneManager.SaveScene(gameplay);
+            Debug.Log("[AuthorCoreSystems] Tooltips added.");
+        }
+
+        private static void AddTooltipLayer(GameObject host, Camera worldCamera)
+        {
+            if (host == null)
+            {
+                throw new System.InvalidOperationException("Tooltip host missing from the scene.");
+            }
+
+            TooltipLayer layer = host.GetComponent<TooltipLayer>();
+            if (layer == null)
+            {
+                layer = host.AddComponent<TooltipLayer>();
+            }
+
+            Assign(layer, "m_panelRenderer", host.GetComponent<PanelRenderer>());
+            Assign(layer, "m_worldCamera", worldCamera);
+        }
+
+        private static void AddWorldTooltip(GameObject target)
+        {
+            if (target == null)
+            {
+                throw new System.InvalidOperationException("Tooltip target missing from the scene.");
+            }
+
+            if (target.GetComponent<WorldTooltipSource>() != null)
+            {
+                return;
+            }
+
+            WorldTooltipSource source = target.AddComponent<WorldTooltipSource>();
+            var serialized = new SerializedObject(source);
+            serialized.FindProperty("m_title").stringValue = "Saveable cube";
+            serialized.FindProperty("m_summary").stringValue = "Its position is saved. Move it, save, then load.";
+            serialized.FindProperty("m_explanation").stringValue =
+                "SaveableTransform implements ISaveable, so the save registry captures and restores it.";
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void CreateCamera(Color background)

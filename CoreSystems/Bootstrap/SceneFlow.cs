@@ -122,7 +122,7 @@ namespace UnityStarter.CoreSystems
         {
             Time.timeScale = 1f;
             SetProgress(0f);
-            LoadStarted?.Invoke(sceneName);
+            CommittedNotification.Invoke(LoadStarted, sceneName);
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
             operation.allowSceneActivation = false;
             while (operation.progress < 0.9f)
@@ -146,7 +146,7 @@ namespace UnityStarter.CoreSystems
         private void SetProgress(float progress)
         {
             Progress = Mathf.Clamp01(progress);
-            ProgressChanged?.Invoke(Progress);
+            CommittedNotification.Invoke(ProgressChanged, Progress);
         }
     }
 }
