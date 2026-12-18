@@ -62,6 +62,45 @@ namespace UnityStarter.CoreSystems.Tests
             yield return new ExitPlayMode();
         }
 
+        /// <summary>
+        /// The menus receive their UI. PanelRenderer builds its tree only while rendering runs, which batch mode skips,
+        /// so this test needs a graphical Editor (the Editor binary with -runTests and without -batchmode).
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Menus_ReceiveTheirUITrees()
+        {
+            if (Application.isBatchMode)
+            {
+                Assert.Ignore("PanelRenderer UI is built only while rendering runs; run this test in a graphical Editor.");
+            }
+
+            EditorSceneManager.OpenScene(k_bootstrapScene);
+            yield return new EnterPlayMode();
+            yield return WaitForScene("MainMenu");
+            yield return WaitForRoot(UnityEngine.Object.FindFirstObjectByType<MainMenuController>());
+            CoreServices services = UnityEngine.Object.FindFirstObjectByType<CoreBootstrapper>().Services;
+            Assert.That(services.Scenes.StartNewGame(), Is.True);
+            yield return WaitForScene("Gameplay");
+            yield return WaitForRoot(UnityEngine.Object.FindFirstObjectByType<PauseMenuController>());
+            Assert.That(services.Scenes.ReturnToMainMenu(), Is.True);
+            yield return WaitForScene("MainMenu");
+            yield return new ExitPlayMode();
+        }
+
+        // The controllers keep the tree PanelRenderer hands them in a private field; there is no public accessor.
+        private static IEnumerator WaitForRoot(MonoBehaviour controller)
+        {
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            System.Reflection.FieldInfo field = controller.GetType().GetField("m_root", flags);
+            float deadline = Time.realtimeSinceStartup + k_timeoutSeconds;
+            while (field.GetValue(controller) == null && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.That(field.GetValue(controller), Is.Not.Null, controller.GetType().Name + " never received its UI tree");
+        }
+
         private static IEnumerator WaitForScene(string sceneName)
         {
             float deadline = Time.realtimeSinceStartup + k_timeoutSeconds;

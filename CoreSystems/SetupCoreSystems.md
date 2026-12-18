@@ -244,10 +244,14 @@ Change no Graphics, Quality, Player or input setting.
    unity test /absolute/Project --mode EditMode --filter UnityStarter.CoreSystems.Tests --output /absolute/core-systems.xml
    ```
 
-   Expect 33 passing tests. `CoreSystemsSmokeTests` enters Play Mode from Bootstrap, opens the main
-   menu, starts a new game, saves, moves a cube, loads, checks the cube is restored, and deletes its
-   save. It needs the three scenes in the build list; without step 4's scene list, run the suite with
-   `--filter` on the other fixtures and report the smoke test as **Not verified**.
+   Expect 33 passing and 1 ignored. `CoreSystemsSmokeTests` enters Play Mode from Bootstrap, opens
+   the main menu, starts a new game, saves, moves a cube, loads, checks the cube is restored, and
+   deletes its save. It needs the three scenes in the build list; without step 4's scene list, run
+   the suite with `--filter` on the other fixtures and report the smoke tests as **Not verified**.
+   `Menus_ReceiveTheirUITrees` is ignored in batch mode, because PanelRenderer builds UI only while
+   rendering runs. When a graphical session is available, run it with the Editor binary and
+   `-runTests -testPlatform EditMode -testFilter CoreSystemsSmokeTests` without `-batchmode`;
+   otherwise report the menu UI as **Not verified**.
 3. **Remove the tests** afterwards unless the user wants to keep them, through the Editor.
 4. **Interactive pass,** only if a graphical Editor is available: press Play in any scene, check the
    menu, Settings tabs, Escape for pause, Save, Load and the return to the main menu. Otherwise report

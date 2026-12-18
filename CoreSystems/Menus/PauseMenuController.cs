@@ -227,7 +227,12 @@ namespace UnityStarter.CoreSystems
 
         private void BindButton(string buttonName, Func<bool> action)
         {
-            BindButton(buttonName, () => action());
+            // A statement body converts only to Action; an expression body would pick this overload again and recurse.
+            Action discardResult = () =>
+            {
+                action();
+            };
+            BindButton(buttonName, discardResult);
         }
 
         private void HandleSaved(SaveSlotSummary saved)

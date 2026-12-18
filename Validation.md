@@ -13,11 +13,12 @@ All runs on Unity 6000.7.0f1, URP 17.7.0, Input System 6.7.0 and Test Framework 
 | Compile, batch mode | Passed | No `error CS` lines; the kit's types present in `Assembly-CSharp` and the Editor hook in `Assembly-CSharp-Editor` |
 | Authoring through Editor APIs | Passed | `AuthorCoreSystems.Run` built PanelSettings, the CoreServices prefab, three scenes and the build list; UXML, USS, theme and mixer imported with no warnings |
 | EditMode suite | Passed | 32 of 32: voice stealing, save registry, file catalog, in-memory catalog, save-time text, settings persistence, ToolkitView cleanup |
-| End-to-end smoke test | Passed | Bootstrap → main menu → new game → save → move cube → load → cube restored → main menu, with no error logs. Its first run found the Bootstrap-scene reload bug, fixed before delivery |
+| End-to-end smoke test | Passed | Bootstrap → main menu → new game → save → move cube → load → cube restored → main menu, with no error logs. Its first run found the Bootstrap-scene reload bug, fixed before delivery. It drives `SceneFlow` and the catalog, not the menus |
+| Menu UI, graphical Editor | Passed | `Menus_ReceiveTheirUITrees`, run with `-runTests` and without `-batchmode`: both menus receive their UI, 0 exceptions. Batch mode ignores it: PanelRenderer builds UI only while rendering runs. It found two bugs in the first delivery: the scenes had no PanelSettings (the authoring script's reference was unloaded when it opened the next scene), and pause-menu button binding recursed until a stack overflow |
 | Naming check | Passed | `check_naming.py`: 0 findings in the 47 runtime scripts |
 | Style greps | Passed | No line over 140 characters, no K&R braces, no unsealed concrete classes, no lambda `+=`, `DataSO` suffix on the ScriptableObjects |
 | `validate_coresystems.py`, `validate_all.py` | Passed | GUID table and inventory match the metadata; the setup guide carries the review contract |
-| Interactive pass, player build, Windows, other Editors | Not verified | Batch mode only |
+| Hands-on menu pass, player build, Windows, other Editors | Not verified | Automated runs only |
 
 ## Player compile check, analyzers and ratchet starter set — 2026-11-23
 

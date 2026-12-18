@@ -25,7 +25,14 @@ installation.
    unity test /absolute/Consumer --mode EditMode --output /absolute/core-systems.xml
    ```
 
-   Inspect the XML, including the smoke test's output. 33 tests are expected.
+   Inspect the XML, including the smoke test's output: 33 pass and the menu UI test is ignored.
+5. Run the smoke tests again in a graphical Editor, where PanelRenderer builds UI:
+
+   ```sh
+   /path/to/Unity.app/Contents/MacOS/Unity -projectPath /absolute/Consumer -runTests -testPlatform EditMode -testFilter CoreSystemsSmokeTests -testResults /absolute/ui.xml
+   ```
+
+   Both tests pass. This opens an Editor window and closes it when the run ends.
 
 ## Edit or re-author
 
@@ -42,6 +49,7 @@ unity run /absolute/Authoring -- -executeMethod UnityStarter.CoreSystems.Authori
 ```
 
 A regenerated prefab or scene has new GUIDs: do not replace an existing delivery wholesale.
+`AuthorCoreSystems.RepairPanelSettings` fixes scenes authored before the PanelSettings fix in place.
 
 After copying back, regenerate `inventory.json` and the setup guide's GUID table for any new file,
 keep existing entries, and run from the repository root:
