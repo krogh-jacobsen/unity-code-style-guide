@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-19 — Reusable simulation contracts
+
+- The Unity project rules describe clock, units, lifecycle and presentation contracts for reusable simulations, and distinguish simulation tests from integrated presentation checks.
+
 ## 2026-12-18 — Core systems: input gate and tooltips
 
 - `InputGate`, in `CoreServices.Input`, answers whether input belongs to the UI or the world: UI under the mouse, pointer capture, text focus, an open modal or a camera gesture. Panels and modals register as elements, so several panels can be gated at once. The pause menu registers its overlay as a modal.
