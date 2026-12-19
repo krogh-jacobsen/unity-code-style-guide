@@ -41,7 +41,7 @@ namespace UnityStarter.CoreSystems
         /// <summary>Invokes <see cref="SettingsChanged"/>. Call after any value changes.</summary>
         protected void RaiseChanged()
         {
-            SettingsChanged?.Invoke();
+            CommittedNotification.Invoke(SettingsChanged);
         }
 
         protected bool GetBool(string key, bool fallback) => Store.GetInt(KeyPrefix + key, fallback ? 1 : 0) != 0;

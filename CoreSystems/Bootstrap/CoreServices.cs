@@ -9,12 +9,14 @@ namespace UnityStarter.CoreSystems
     public sealed class CoreServices
     {
         /// <summary>Creates the service set; every argument is required.</summary>
-        public CoreServices(AudioManager audio, SettingsManager settings, ISaveGameCatalog saveGames, SceneFlow scenes)
+        public CoreServices(AudioManager audio, SettingsManager settings, ISaveGameCatalog saveGames, SceneFlow scenes,
+            InputGate input)
         {
             Audio = audio != null ? audio : throw new ArgumentNullException(nameof(audio));
             Settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
             SaveGames = saveGames ?? throw new ArgumentNullException(nameof(saveGames));
             Scenes = scenes != null ? scenes : throw new ArgumentNullException(nameof(scenes));
+            Input = input ?? throw new ArgumentNullException(nameof(input));
         }
 
         /// <summary>Pooled one-shot sounds and bus volumes.</summary>
@@ -28,6 +30,9 @@ namespace UnityStarter.CoreSystems
 
         /// <summary>Scene loading: new game, load a save, back to the menu.</summary>
         public SceneFlow Scenes { get; }
+
+        /// <summary>Whether pointer and keyboard input belongs to the UI or the world.</summary>
+        public InputGate Input { get; }
 
         /// <summary>The running gameplay session's saveables, or null outside gameplay. Saving captures from it.</summary>
         public SaveRegistry ActiveSaveRegistry { get; private set; }

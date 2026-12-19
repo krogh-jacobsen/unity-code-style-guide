@@ -2,12 +2,12 @@
  <ui:VisualElement name="pauseRoot" class="core-ui pause-menu hidden">
   <ui:VisualElement name="pauseColumn" class="menu-column">
    <ui:Label text="Paused" class="heading heading--title"/>
-   <ui:Button name="resumeButton" text="Resume" class="primary"/>
-   <ui:Button name="saveButton" text="Save game"/>
-   <ui:Button name="loadButton" text="Load game"/>
-   <ui:Button name="settingsButton" text="Settings"/>
-   <ui:Button name="mainMenuButton" text="Main menu"/>
-   <ui:Button name="quitButton" text="Quit"/>
+   <ui:Button name="resumeButton" text="Resume" tooltip="Back to the game. Escape does the same." class="primary"/>
+   <ui:Button name="saveButton" text="Save game" tooltip="Save as a new slot or overwrite one."/>
+   <ui:Button name="loadButton" text="Load game" tooltip="Load a save; unsaved progress is lost."/>
+   <ui:Button name="settingsButton" text="Settings" tooltip="Graphics, audio, camera and help options."/>
+   <ui:Button name="mainMenuButton" text="Main menu" tooltip="Leave this game; unsaved progress is lost."/>
+   <ui:Button name="quitButton" text="Quit" tooltip="Close the game; unsaved progress is lost."/>
   </ui:VisualElement>
   <ui:VisualElement name="panelHost" class="panel-host hidden">
    <ui:VisualElement class="toolbar">

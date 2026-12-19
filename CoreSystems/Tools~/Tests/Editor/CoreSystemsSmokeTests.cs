@@ -87,6 +87,47 @@ namespace UnityStarter.CoreSystems.Tests
             yield return new ExitPlayMode();
         }
 
+        /// <summary>
+        /// The UI half: the pause menu registers with the input gate, pausing blocks world input, and the tooltip layer
+        /// draws into the panel. PanelRenderer builds its tree only while rendering runs, which batch mode skips, so
+        /// this test needs a graphical Editor and is ignored in batch mode.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Gameplay_PauseAndTooltips_BindToTheirPanels()
+        {
+            if (Application.isBatchMode)
+            {
+                Assert.Ignore("PanelRenderer UI is built only while rendering runs; run this test in a graphical Editor.");
+            }
+
+            EditorSceneManager.OpenScene(k_bootstrapScene);
+            yield return new EnterPlayMode();
+            yield return WaitForScene("MainMenu");
+            CoreServices services = UnityEngine.Object.FindFirstObjectByType<CoreBootstrapper>().Services;
+            Assert.That(services.Scenes.StartNewGame(), Is.True);
+            yield return WaitForScene("Gameplay");
+
+            PauseMenuController pauseMenu = UnityEngine.Object.FindFirstObjectByType<PauseMenuController>();
+            yield return WaitForRoot(pauseMenu);
+            Assert.That(services.Input.Roots, Has.Count.EqualTo(1), "The pause menu registers its panel");
+            TooltipLayer tooltips = UnityEngine.Object.FindFirstObjectByType<TooltipLayer>();
+            Assert.That(tooltips.Session, Is.Not.Null, "The tooltip layer starts a session on its panel");
+            Assert.That(tooltips.Session.View.Card.panel, Is.Not.Null, "The tooltip card is in the panel");
+            Assert.That(services.Input.IsDialogOpen, Is.False);
+
+            pauseMenu.Pause();
+            yield return null;
+            Assert.That(services.Input.IsDialogOpen, Is.True, "The pause overlay is a modal");
+            Assert.That(services.Input.BlocksWorldInput, Is.True);
+
+            pauseMenu.Resume();
+            yield return null;
+            Assert.That(services.Input.IsDialogOpen, Is.False);
+            Assert.That(services.Scenes.ReturnToMainMenu(), Is.True);
+            yield return WaitForScene("MainMenu");
+            yield return new ExitPlayMode();
+        }
+
         // The controllers keep the tree PanelRenderer hands them in a private field; there is no public accessor.
         private static IEnumerator WaitForRoot(MonoBehaviour controller)
         {

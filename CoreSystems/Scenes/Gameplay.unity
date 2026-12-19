@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 229388318}
   - component: {fileID: 229388317}
   - component: {fileID: 229388316}
+  - component: {fileID: 229388321}
   m_Layer: 0
   m_Name: SaveableCube
   m_TagString: Untagged
@@ -350,6 +351,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &229388321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229388315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a3376aa2d8a400cbb1bd178564a2d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.WorldTooltipSource
+  m_title: Saveable cube
+  m_summary: Its position is saved. Move it, save, then load.
+  m_explanation: SaveableTransform implements ISaveable, so the save registry captures and restores it.
+  m_anchorOffset: {x: 0, y: 1, z: 0}
 --- !u!1 &1054822159
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,6 +378,7 @@ GameObject:
   - component: {fileID: 1054822162}
   - component: {fileID: 1054822161}
   - component: {fileID: 1054822160}
+  - component: {fileID: 1054822163}
   m_Layer: 0
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -462,6 +480,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1054822163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054822159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b45a09e2856f9419e839b44ded001d91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.TooltipLayer
+  m_panelRenderer: {fileID: 1054822161}
+  m_worldCamera: {fileID: 59810044}
 --- !u!1 &1113237218
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,6 +4,18 @@ The intended profile is [Unity 6.7](AgentsInstructions/UnityTechStack/UnityTechS
 that choice from the exact prerelease Editor tested. It is not a guarantee for every 6000.7 patch,
 package upgrade, target platform, or copied project. Date: 2026-10-12.
 
+## Core systems: input gate and tooltips — 2026-12-18
+
+Same environment as the core systems kit below, with the kit's new input gate, tooltips and committed notifications.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Compile and scene update through Editor APIs | Passed | `AuthorCoreSystems.AddTooltips` added the tooltip layers and the cube's world tooltip to the existing scenes; diffs are additions only, and no shipped GUID changed |
+| Batch suite | Passed | 50 passed, 2 graphical-only tests ignored |
+| Graphical Editor, smoke tests | Passed | 3 of 3: save/load flow, menu UI, and pause-gate-plus-tooltip binding (pausing opens the modal and blocks world input; the card is in the panel), 0 exceptions |
+| Naming check, style greps | Passed | 0 findings in the kit's 58 scripts; no line over 140 characters, no K&R braces, no multi-statement lines in the new code |
+| Tooltip under a real mouse, world tooltip on hover | Not verified | No test moves the pointer; dwell, refresh and dismissal are covered by unit tests |
+
 ## Core systems kit — 2026-12-18
 
 All runs on Unity 6000.7.0f1, URP 17.7.0, Input System 6.7.0 and Test Framework 1.9.0, macOS Apple Silicon, in a fresh `3d` project that received only the [core systems kit](CoreSystems/README.md).

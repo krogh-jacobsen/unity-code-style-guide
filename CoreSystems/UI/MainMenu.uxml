@@ -12,10 +12,10 @@
     <ui:Label name="continueName" class="continue__line" picking-mode="Ignore"/>
     <ui:Label name="continueDetail" class="continue__line" picking-mode="Ignore"/>
    </ui:Button>
-   <ui:Button name="newGameButton" text="New game" class="primary"/>
-   <ui:Button name="loadGameButton" text="Load game"/>
-   <ui:Button name="settingsButton" text="Settings"/>
-   <ui:Button name="quitButton" text="Quit"/>
+   <ui:Button name="newGameButton" text="New game" tooltip="Start a fresh game." class="primary"/>
+   <ui:Button name="loadGameButton" text="Load game" tooltip="Pick a saved game to continue."/>
+   <ui:Button name="settingsButton" text="Settings" tooltip="Graphics, audio, camera and help options."/>
+   <ui:Button name="quitButton" text="Quit" tooltip="Close the game."/>
   </ui:VisualElement>
   <ui:VisualElement name="loadingColumn" class="menu-column hidden">
    <ui:Label text="Loading" class="heading"/>

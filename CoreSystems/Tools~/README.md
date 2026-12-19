@@ -6,7 +6,7 @@ installation.
 
 | File | Purpose |
 |---|---|
-| `AuthorCoreSystems.cs` | One-time recipe that creates the PanelSettings, the CoreServices prefab, the three sample scenes and the build scene list through Editor APIs |
+| `AuthorCoreSystems.cs` | One-time recipe that creates the PanelSettings, the CoreServices prefab, the three sample scenes and the build scene list through Editor APIs; also `AddTooltips` and `RepairPanelSettings`, which change existing scenes in place |
 | `Tests/Editor/*.cs` | The EditMode suite and the end-to-end smoke test |
 | `inventory.json` | Path → GUID for every shipped file and folder |
 | `validate_coresystems.py` | Static checks: metadata, GUID table and inventory, namespace, no asmdef, guarded `UnityEditor` use, the review contract in the setup guide |
@@ -25,14 +25,14 @@ installation.
    unity test /absolute/Consumer --mode EditMode --output /absolute/core-systems.xml
    ```
 
-   Inspect the XML, including the smoke test's output: 33 pass and the menu UI test is ignored.
+   Inspect the XML, including the smoke test's output: 50 pass and the two UI tests are ignored.
 5. Run the smoke tests again in a graphical Editor, where PanelRenderer builds UI:
 
    ```sh
    /path/to/Unity.app/Contents/MacOS/Unity -projectPath /absolute/Consumer -runTests -testPlatform EditMode -testFilter CoreSystemsSmokeTests -testResults /absolute/ui.xml
    ```
 
-   Both tests pass. This opens an Editor window and closes it when the run ends.
+   All three tests pass. This opens an Editor window and closes it when the run ends.
 
 ## Edit or re-author
 

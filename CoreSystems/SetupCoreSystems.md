@@ -7,7 +7,8 @@
 # Set up the core systems kit (agent instructions)
 
 Install the Core Systems kit, a bootstrap scene with a composition root, a main menu, a pause menu, a
-settings manager, a save/load system and an audio system, into an existing Unity project. This
+settings manager, a save/load system, an audio system, an input gate and tooltips, into an existing
+Unity project. This
 document is self-contained. **Last verified: December 2026** (Unity 6000.7.0f1 with URP 17.7.0,
 Input System 6.7.0 and Test Framework 1.9.0).
 
@@ -83,8 +84,8 @@ Identify one Unity project (the user's destination or the current workspace, con
   or *Both*. The menus read Escape through it.
 - **Test Framework** installed, only if the user wants the tests run (step 5).
 - **Existing resources:** a `UnityStarter.CoreSystems` namespace, any GUID below already in the
-  project, an existing bootstrap or `DontDestroyOnLoad` services object, an existing save or settings
-  system, the current build scene list, and whether **Enter Play Mode Settings** disable domain reload.
+  project, an existing bootstrap or `DontDestroyOnLoad` services object, an existing save, settings,
+  tooltip or UI-versus-world input system, the current build scene list, and whether **Enter Play Mode Settings** disable domain reload.
 - **Name collisions.** Settings are stored in `PlayerPrefs` under `Graphics_`, `Audio_`, `Camera_` and
   `Tooltips_` keys; saves go to `Application.persistentDataPath/Saves`. Report any existing use.
 - The source revision you will use; resolve `main` to a commit when you can.
@@ -131,8 +132,13 @@ matters, risk, and a default. The user may pick any subset (stage 3), then confi
 | `Bootstrap/SceneFlow.cs` | `769d1a94c6715481292346e0e2bdba8a` |
 | `Editor` | `3b3fa1b82a4c44f2ca6a6dbcf5d6ca58` |
 | `Editor/BootstrapPlayModeStart.cs` | `65ce31e00db9a44a3b877b965e438988` |
+| `Events` | `fa87b4d311cbe4ebbbf8ecb7ba58cf2c` |
+| `Events/CommittedNotification.cs` | `2abba7069e3d14a6ebd94602d1190635` |
 | `Foundation` | `fa863b89eef4b43eda84f2d6ce85f457` |
 | `Foundation/ToolkitView.cs` | `361a965608eb34d6385dabe79aee9cb5` |
+| `Input` | `555d008d73aa94df7baeae4078d83539` |
+| `Input/InputGate.cs` | `1d08114141a9a42fd82d592cdea4d767` |
+| `Input/WorldPointerQuery.cs` | `3bd40e4c0b27245cd8a5e185dec36a08` |
 | `Menus` | `1abfda90f6a0749e49066f5781939721` |
 | `Menus/IMainMenuPanel.cs` | `7a98af3606afb425e9df8cacf5b6ea15` |
 | `Menus/MainMenuController.cs` | `677c016224bc64175b211181e168ad4d` |
@@ -174,6 +180,15 @@ matters, risk, and a default. The user may pick any subset (stage 3), then confi
 | `Settings/SettingsView.cs` | `105c866367d5145f7aa975d326b219ce` |
 | `Settings/TooltipSettingsController.cs` | `e33ba2ce308504b8896c6adb61ba8132` |
 | `Settings/UnityCameraProjectionTarget.cs` | `cfb1f7d39406049b3b3709324d8a171e` |
+| `Tooltips` | `2b601d492166044118283022aa0b05c0` |
+| `Tooltips/IWorldTooltipAdapter.cs` | `cdcdae34f98d44befa60b9757cf210ab` |
+| `Tooltips/TooltipBinding.cs` | `4ba1d13d59b48437182be11b4d417d32` |
+| `Tooltips/TooltipContent.cs` | `7f7e2655c1ea546adaf4a01b206c7c4e` |
+| `Tooltips/TooltipController.cs` | `df3ffa46a3bfd4f9eb4dd65380fc9c82` |
+| `Tooltips/TooltipLayer.cs` | `b45a09e2856f9419e839b44ded001d91` |
+| `Tooltips/TooltipSession.cs` | `cbe21cdd2012b4a6a920f9765e4d86bd` |
+| `Tooltips/TooltipView.cs` | `39eea6530b3d149379a7cb22b8228fa5` |
+| `Tooltips/WorldTooltipSource.cs` | `53a3376aa2d8a400cbb1bd178564a2d7` |
 | `UI` | `5d45e4ac6009c4aed8d3312362732a95` |
 | `UI/CoreSystems.uss` | `b32d4898b5d564bf58aaa160c71e3ec1` |
 | `UI/CoreSystemsPanelSettings.asset` | `65d21662653d94680909e055cd60f55b` |
@@ -244,12 +259,12 @@ Change no Graphics, Quality, Player or input setting.
    unity test /absolute/Project --mode EditMode --filter UnityStarter.CoreSystems.Tests --output /absolute/core-systems.xml
    ```
 
-   Expect 33 passing and 1 ignored. `CoreSystemsSmokeTests` enters Play Mode from Bootstrap, opens
+   Expect 50 passing and 2 ignored. `CoreSystemsSmokeTests` enters Play Mode from Bootstrap, opens
    the main menu, starts a new game, saves, moves a cube, loads, checks the cube is restored, and
    deletes its save. It needs the three scenes in the build list; without step 4's scene list, run
    the suite with `--filter` on the other fixtures and report the smoke tests as **Not verified**.
-   `Menus_ReceiveTheirUITrees` is ignored in batch mode, because PanelRenderer builds UI only while
-   rendering runs. When a graphical session is available, run it with the Editor binary and
+   `Menus_ReceiveTheirUITrees` and `Gameplay_PauseAndTooltips_BindToTheirPanels` are ignored in batch
+   mode, because PanelRenderer builds UI only while rendering runs. When a graphical session is available, run it with the Editor binary and
    `-runTests -testPlatform EditMode -testFilter CoreSystemsSmokeTests` without `-batchmode`;
    otherwise report the menu UI as **Not verified**.
 3. **Remove the tests** afterwards unless the user wants to keep them, through the Editor.
@@ -285,8 +300,13 @@ Say these when relevant instead of working around them.
 - Saves carry no migrations. A save written under another `m_saveFormatVersion` is listed and marked
   older, but does not load. Each `ISaveable` gets its own version number for small changes.
 - There is no autosave rotation, cloud save, save encryption or compression.
-- The camera and tooltip settings drive interfaces (`ICameraProjectionTarget`, `ITooltipPreferences`).
-  The kit ships a plain `Camera` adapter and no tooltip system.
+- The camera setting drives `ICameraProjectionTarget`; the kit ships a plain `Camera` adapter and no
+  camera rig.
+- The input gate treats a pickable direct child of a registered panel root as blocking. A project
+  whose full-screen layout containers are pickable sees all world input blocked until they use
+  `picking-mode="Ignore"`. Report this when the project's UXML has such containers.
+- Tooltip Escape handling is available through `TooltipSession.HandleKey`, but the pause menu reads
+  Escape on its own, so one press both dismisses a visible tooltip and closes the menu.
 - No key rebinding, localization, or gamepad navigation pass. UI Toolkit's default focus navigation
   is all there is.
 - The UI is neutral and meant to be restyled; the views depend on element names and a few class

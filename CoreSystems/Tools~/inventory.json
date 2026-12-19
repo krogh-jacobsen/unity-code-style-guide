@@ -68,5 +68,19 @@
   "UI/MainMenu.uxml": "6fc05c906c3af4032b9b07bddbf97f88",
   "UI/PauseMenu.uxml": "c5fe969a9bfbc40b5bd54d6459cf91b5",
   "UI/SaveGame.uxml": "fc40ac358891d49409f9121a47c26297",
-  "UI/Settings.uxml": "dc54563a53f8a4fa6bb07542a2f58e22"
+  "UI/Settings.uxml": "dc54563a53f8a4fa6bb07542a2f58e22",
+  "Events": "fa87b4d311cbe4ebbbf8ecb7ba58cf2c",
+  "Events/CommittedNotification.cs": "2abba7069e3d14a6ebd94602d1190635",
+  "Input": "555d008d73aa94df7baeae4078d83539",
+  "Input/InputGate.cs": "1d08114141a9a42fd82d592cdea4d767",
+  "Input/WorldPointerQuery.cs": "3bd40e4c0b27245cd8a5e185dec36a08",
+  "Tooltips": "2b601d492166044118283022aa0b05c0",
+  "Tooltips/IWorldTooltipAdapter.cs": "cdcdae34f98d44befa60b9757cf210ab",
+  "Tooltips/TooltipBinding.cs": "4ba1d13d59b48437182be11b4d417d32",
+  "Tooltips/TooltipContent.cs": "7f7e2655c1ea546adaf4a01b206c7c4e",
+  "Tooltips/TooltipController.cs": "df3ffa46a3bfd4f9eb4dd65380fc9c82",
+  "Tooltips/TooltipLayer.cs": "b45a09e2856f9419e839b44ded001d91",
+  "Tooltips/TooltipSession.cs": "cbe21cdd2012b4a6a920f9765e4d86bd",
+  "Tooltips/TooltipView.cs": "39eea6530b3d149379a7cb22b8228fa5",
+  "Tooltips/WorldTooltipSource.cs": "53a3376aa2d8a400cbb1bd178564a2d7"
 }
