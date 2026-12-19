@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+ <ui:VisualElement class="settings">
+  <ui:VisualElement class="toolbar tabs">
+   <ui:Button name="graphicsButton" text="Graphics" class="tab"/>
+   <ui:Button name="audioButton" text="Audio" class="tab"/>
+   <ui:Button name="cameraButton" text="Camera" class="tab"/>
+   <ui:Button name="helpButton" text="Help" class="tab"/>
+   <ui:VisualElement class="spacer"/>
+   <ui:Button name="resetButton" text="Reset category"/>
+  </ui:VisualElement>
+  <ui:ScrollView name="settingsContent" class="settings__content"/>
+ </ui:VisualElement>
+</ui:UXML>

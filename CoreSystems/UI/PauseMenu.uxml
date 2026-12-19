@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+ <ui:VisualElement name="pauseRoot" class="core-ui pause-menu hidden">
+  <ui:VisualElement name="pauseColumn" class="menu-column">
+   <ui:Label text="Paused" class="heading heading--title"/>
+   <ui:Button name="resumeButton" text="Resume" class="primary"/>
+   <ui:Button name="saveButton" text="Save game"/>
+   <ui:Button name="loadButton" text="Load game"/>
+   <ui:Button name="settingsButton" text="Settings"/>
+   <ui:Button name="mainMenuButton" text="Main menu"/>
+   <ui:Button name="quitButton" text="Quit"/>
+  </ui:VisualElement>
+  <ui:VisualElement name="panelHost" class="panel-host hidden">
+   <ui:VisualElement class="toolbar">
+    <ui:Label name="panelTitle" class="heading"/>
+    <ui:VisualElement class="spacer"/>
+    <ui:Button name="backButton" text="Back"/>
+   </ui:VisualElement>
+   <ui:VisualElement name="panelContent" class="panel-content"/>
+  </ui:VisualElement>
+ </ui:VisualElement>
+</ui:UXML>

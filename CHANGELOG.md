@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-12-18 — Core systems kit
+
+- New top-level [`CoreSystems/`](CoreSystems/README.md) folder: a drop-in source kit with a bootstrap scene and composition root, main and pause menus, a settings manager (graphics, audio, camera, tooltips), a save/load system and an audio system, plus three sample scenes and a neutral UI Toolkit theme.
+- Saves are gathered from components that implement `ISaveable` and are restored through a `SaveRegistry`, which reports unknown and missing sections. Files are written atomically, and damaged or older-format saves are listed but not loaded.
+- Services reach scenes through `ISceneEntryPoint.Initialize(CoreServices)`, with no singleton accessor. An Editor hook starts Play Mode in Bootstrap and then reopens the scene being edited.
+- No assembly definition, by the owner's decision: the scripts compile into the predefined assemblies.
+- `SetupCoreSystems.md` is the agent install guide, with the review contract and a GUID table for all 69 files and folders. `Tools~` holds the authoring recipe, 33 tests and `validate_coresystems.py`. `installation.json` snapshots the new folder.
+
 ## 2026-11-23 — Player compile check, Unity analyzers, and a ratchet starter set
 
 - SetupEnforcement.md has a new step 5: a copyable EditMode test that compiles the player scripts for the active build target with `PlayerBuildInterface.CompilePlayerScripts` and fails with the file and line of each error. It catches runtime code that uses `UnityEditor` and compiles only in the Editor, in about 2 seconds.

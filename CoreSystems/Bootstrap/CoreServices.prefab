@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4724544107906811186
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6592334770895258803}
+  - component: {fileID: 2694081974305211907}
+  - component: {fileID: 2058188160435037831}
+  - component: {fileID: 1770801095284225529}
+  - component: {fileID: 5908074814746273563}
+  - component: {fileID: 6791718886516775003}
+  - component: {fileID: 7021376905255602386}
+  - component: {fileID: 8769070090901264292}
+  - component: {fileID: 7220060583656007764}
+  m_Layer: 0
+  m_Name: CoreServices
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6592334770895258803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2694081974305211907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f459f4c38d15f450e8c3076fe7997398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.AudioManager
+  m_mixer: {fileID: 24100000, guid: 7c7b1a3c78325434694e21db70ac23d6, type: 2}
+  m_sfxWorldGroup: {fileID: -3182412110614644839, guid: 7c7b1a3c78325434694e21db70ac23d6, type: 2}
+  m_sfxUIGroup: {fileID: -2736543872531822725, guid: 7c7b1a3c78325434694e21db70ac23d6, type: 2}
+  m_sfxPoolSize: 12
+--- !u!114 &2058188160435037831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c962e2eba464919bdb860b88bbdd46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.SettingsManager
+  m_graphics: {fileID: 1770801095284225529}
+  m_audio: {fileID: 5908074814746273563}
+  m_camera: {fileID: 6791718886516775003}
+  m_tooltips: {fileID: 7021376905255602386}
+--- !u!114 &1770801095284225529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3fbc853d25e43aeb826a28f1b757d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.GraphicsSettingsController
+--- !u!114 &5908074814746273563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05bd3bf4a23434491981153bdaa1590c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.AudioSettingsController
+--- !u!114 &6791718886516775003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c5efd1654dcc481d91056aeea79cca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.CameraSettingsController
+--- !u!114 &7021376905255602386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e33ba2ce308504b8896c6adb61ba8132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.TooltipSettingsController
+--- !u!114 &8769070090901264292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 769d1a94c6715481292346e0e2bdba8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.SceneFlow
+  m_mainMenuScene: MainMenu
+  m_gameplayScene: Gameplay
+--- !u!114 &7220060583656007764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4724544107906811186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4293d8bdf8447cd9c142e622aa80f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityStarter.CoreSystems.CoreBootstrapper
+  m_audio: {fileID: 2694081974305211907}
+  m_settings: {fileID: 2058188160435037831}
+  m_sceneFlow: {fileID: 8769070090901264292}
+  m_saveFolder: Saves
+  m_saveFormatVersion: 1

@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+ <ui:VisualElement name="saveGameDialog" class="save-dialog">
+  <ui:Label name="saveGameSubtitle" class="muted"/>
+  <ui:Label name="saveGameError" class="band band--stop hidden"/>
+  <ui:VisualElement class="save-dialog__new">
+   <ui:VisualElement name="saveGameSnapshot" class="save-dialog__snapshot"/>
+   <ui:VisualElement class="save-dialog__form">
+    <ui:TextField name="saveGameName" label="Name this save"/>
+    <ui:VisualElement name="saveGameStats" class="save-card__stats"/>
+    <ui:VisualElement class="row"><ui:Button name="saveGameConfirm" text="Save as new" class="primary"/><ui:Button name="saveGameCancel" text="Cancel"/></ui:VisualElement>
+   </ui:VisualElement>
+  </ui:VisualElement>
+  <ui:Label text="OR OVERWRITE AN EXISTING SAVE" class="key"/>
+  <ui:Label name="saveGameOverwriteEmpty" text="No saves to overwrite yet." class="empty hidden"/>
+  <ui:ListView name="saveGameOverwriteList" class="save-dialog__list"/>
+ </ui:VisualElement>
+</ui:UXML>
