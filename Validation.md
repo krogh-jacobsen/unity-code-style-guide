@@ -4,6 +4,13 @@ The intended profile is [Unity 6.7](AgentsInstructions/UnityTechStack/UnityTechS
 that choice from the exact prerelease Editor tested. It is not a guarantee for every 6000.7 patch,
 package upgrade, target platform, or copied project. Date: 2026-10-12.
 
+## Reusable simulation contracts — 2026-12-19
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Repository static validation | Passed with a limitation | `python3 AuditInstructions/Tools/validate_all.py` passed with a restricted `PATH`; .NET style gates were not verified because the SDK was excluded from that run |
+| Unity execution and integrated presentation | Not run | Documentation-only change; no simulation or player behavior was changed |
+
 ## Core systems: input gate and tooltips — 2026-12-18
 
 Same environment as the core systems kit below, with the kit's new input gate, tooltips and committed notifications.

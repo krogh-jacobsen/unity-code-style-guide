@@ -47,6 +47,14 @@ The rules that prevent silent Unity bugs, and the verification rules, are in the
 ## 4. Architecture & Decoupling
 
 - **Question New Layers:** Before introducing a new manager, service, wrapper, or decorator, ask whether it hides meaningful complexity, provides a distinct responsibility, or simply moves existing code into another class.
+- **Reusable Simulation Contracts:** When a simulation is intended for reuse, document the units
+  and coordinate conventions of its inputs and outputs, who advances its clock, and how pause and
+  time compression affect it. State who owns runtime state, subscriptions, and cleanup. Keep
+  configuration separate from mutable session state. Where a simulation has multiple presentation
+  implementations or depends on vendor systems, consider an adapter that translates its state
+  without making the simulation own the presentation. Test the simulation's timing and state
+  transitions independently where practical, and verify the integrated presentation separately.
+  Add an abstraction only when it serves a present need.
 - **Bootstrap Scene:** `[opinion]` Use a bootstrap scene as the composition root. It owns startup and global services, loads other scenes (additively, by preference), and is the one allowed exception to "Prefabs are Truth". Make Play work from any scene in the Editor. A service locator inside it is acceptable when registrations are scoped to their owning scene and reset; resolve dependencies there, not deep in gameplay code. ([Scenes and lifecycle lens](https://github.com/krogh-jacobsen/unity-code-style-guide/blob/main/AuditInstructions/ProjectAuditGuides/UnityScenesAndLifecycleInstructions.md))
 - **Composition over Inheritance:** Avoid deep class hierarchies. Build systems using modular `MonoBehaviour` components snapped onto GameObjects.
 - **Decouple via Events:** `[opinion]` Components must broadcast state changes (`Action`, `UnityEvent`) rather than directly calling methods on other components.
