@@ -53,6 +53,12 @@ namespace UnityStarter.CoreSystems
         /// <summary>Starts a fresh game in the gameplay scene. Returns false while another load runs.</summary>
         public bool StartNewGame()
         {
+            // Checked first: clearing the payload of a save that is already loading would start it as a fresh game.
+            if (IsLoading)
+            {
+                return false;
+            }
+
             m_pendingPayload = null;
             m_hasPendingLoad = false;
             return Load(m_gameplayScene);
@@ -69,7 +75,15 @@ namespace UnityStarter.CoreSystems
 
             m_pendingPayload = payload;
             m_hasPendingLoad = true;
-            return Load(m_gameplayScene);
+            if (Load(m_gameplayScene))
+            {
+                return true;
+            }
+
+            // A failed load must not leave the payload for a later, unrelated load of the gameplay scene to consume.
+            m_pendingPayload = null;
+            m_hasPendingLoad = false;
+            return false;
         }
 
         /// <summary>Returns to the main menu. Returns false while another load runs.</summary>
