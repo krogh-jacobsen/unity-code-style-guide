@@ -211,6 +211,13 @@ namespace UnityStarter.CoreSystems
                 HandleKey(KeyCode.F1, Time.frameCount);
             }
 
+            // Polled as well as handled as a UI event: hovering the world leaves no panel element focused, so no
+            // KeyDownEvent arrives to dismiss a world tooltip. The per-frame guard in HandleKey prevents a double toggle.
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                HandleKey(KeyCode.Escape, Time.frameCount);
+            }
+
             if (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
             {
                 Dismiss();
